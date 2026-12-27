@@ -641,3 +641,9 @@ export const continentContent = {
   }
 };
 
+/**
+ * Get educational content for a continent.
+ */
+export const getContinentContent = (continentId) => {
+  return continentContent[continentId] || null;
+};
