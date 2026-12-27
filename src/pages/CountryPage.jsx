@@ -303,8 +303,6 @@ const educationalContent = getCountryContent(
     ? `${formatNumber(country.populationDensity)} people/km²`
     : "Information unavailable";
 
-  const topLevelDomain = displayValue(country.topLevelDomain);
-
   const callingCodes = displayValue(country.callingCodes);
 
   const timezones = displayValue(country.timezones);
@@ -395,11 +393,11 @@ const educationalContent = getCountryContent(
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
           <InformationCard
-            icon={MapPin}
-            title="Capital"
-            value={getCapital(country)}
+          icon={MapPin}
+          title="Capital"
+          value={displayValue(country.capital)}
           />
-
+          
           <InformationCard
             icon={Globe2}
             title="Region"
@@ -486,31 +484,12 @@ const educationalContent = getCountryContent(
           </div>
 
           <div className="space-y-6">
-            {educationalContent.sections.map((section) => (
+          {educationalContent.sections.map((section, index) => (
               <article
                 key={section.title}
                 className="rounded-2xl border border-[#345B55] bg-[#172633] p-6"
               >
-          
-    Understanding {educationalContent.name}
-  </h2>
-
-  <p className="mt-4 text-sm leading-7 text-[#A6B4BD]">
-    Explore the country's government, education, healthcare,
-    innovation, research, economy and cultural heritage.
-  </p>
-
-  <p className="mt-3 text-xs text-[#A6B4BD]">
-    Profile last verified: {educationalContent.lastVerified}
-  </p>
-</div>
-
-   <div className="space-y-6">
-      {educationalContent.sections.map((section, index) => (
-        <article
-          key={section.id}
-          className="rounded-2xl border border-white/10 bg-[#172633] p-6 md:p-8"
-        >
+                
           <div className="mb-5 flex items-start gap-4">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D6A85F]/40 text-sm font-semibold text-[#D6A85F]">
               {String(index + 1).padStart(2, "0")}
@@ -520,8 +499,9 @@ const educationalContent = getCountryContent(
               {section.title}
             </h3>
           </div>
-
-          <p className="mb-6 text-sm leading-8 text-[#A6B4BD]">
+          
+      {/* SECTION DESCRIPTION */}
+      <p className="mb-6 text-sm leading-8 text-[#A6B4BD]">
             {section.description}
           </p>
 
@@ -654,9 +634,8 @@ const educationalContent = getCountryContent(
     </div>
   </section>
 )}
-
-      
-      {/* NEIGHBOURING COUNTRIES */}
+    
+    {/* NEIGHBOURING COUNTRIES */}
       <section className="border-y border-white/10 bg-[#14212B]">
         <div className="mx-auto max-w-7xl px-6 py-16">
 
@@ -697,7 +676,6 @@ const educationalContent = getCountryContent(
 
       {/* RETURN TO EXPLORATION */}
       <section className="mx-auto max-w-7xl px-6 py-16">
-
         <div className="rounded-2xl border border-[#D6A85F]/20 bg-[#172633] p-8 md:p-12">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -720,10 +698,10 @@ const educationalContent = getCountryContent(
 
             <Link
               to="/explore"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#D6A85F] px-7 py-4 text-sm font-bold text-[#101820] transition hover:bg-[#E6BE80]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6A85F] px-7 py-4 text-sm font-semibold text-[#101820] transition hover:bg-[#F2EDE3]"
             >
-              Explore countries
-              <ExternalLink size={17} />
+              Explore Countries
+              <ArrowLeft size={17} className="rotate-180" />
             </Link>
 
           </div>
