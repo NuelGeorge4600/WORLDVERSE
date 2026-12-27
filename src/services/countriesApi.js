@@ -256,17 +256,7 @@ export const getContinentCounts = (countries) => {
     };
   });
 };
-    return {
-      id: continent.id,
-      name: continent.name,
-      count: matchingCountries.length,
-      expectedCount: continent.countryCount,
-      matchesExpected:
-        matchingCountries.length === continent.countryCount
-    };
-  });
-};
-
+  
 /**
  * Get the number of independent countries in the dataset.
  */
