@@ -409,4 +409,235 @@ export const continentContent = {
         "The history of the Americas includes ancient Indigenous civilizations, diverse Indigenous societies, European colonization, the transatlantic slave trade, independence movements and modern nation-building. The region's history has been shaped by Indigenous, African, European and other communities.",
       topics: [
         "Maya, Aztec and Inca civilizations",
-        "Indigenous societies and knowledg
+        
+"Indigenous societies and knowledge systems",
+        "European colonization and settlement",
+        "The transatlantic slave trade",
+        "Independence movements and nation-building"
+      ]
+    },
+
+    peopleAndCulture: {
+      title: "People and Culture",
+      description:
+        "The Americas have diverse cultural traditions shaped by Indigenous, African, European, Asian and other communities. Music, literature, food, festivals, visual arts and social traditions vary across the region.",
+      topics: [
+        "Indigenous cultural traditions",
+        "African diasporic influences",
+        "Music, literature and visual arts",
+        "Food and regional festivals",
+        "Cultural exchange and migration"
+      ]
+    },
+
+    languages: {
+      title: "Languages",
+      description:
+        "Languages spoken across the Americas reflect Indigenous histories, colonization, migration and cultural exchange. Spanish, English, Portuguese and French are widely used, alongside many Indigenous and regional languages.",
+      examples: [
+        "Spanish",
+        "English",
+        "Portuguese",
+        "French",
+        "Quechua",
+        "Guarani",
+        "Navajo",
+        "Haitian Creole"
+      ]
+    },
+
+    educationAndResearch: {
+      title: "Education and Scientific Research",
+      description:
+        "Universities and research institutions across the Americas contribute to medicine, engineering, agriculture, environmental science, space research and technology. Research opportunities and access to education vary between countries.",
+      topics: [
+        "Universities and higher education",
+        "Medical and public health research",
+        "Space science and engineering",
+        "Agricultural and environmental research",
+        "Technology and scientific collaboration"
+      ]
+    },
+
+    healthcare: {
+      title: "Healthcare and Public Health",
+      description:
+        "Healthcare systems across the Americas differ in funding, organization and accessibility. Public health priorities include infectious diseases, chronic illnesses, maternal health, nutrition, mental health and healthcare inequalities.",
+      topics: [
+        "Public and private healthcare",
+        "Infectious disease prevention",
+        "Maternal and child health",
+        "Non-communicable diseases",
+        "Healthcare access and affordability"
+      ]
+    },
+
+    technology: {
+      title: "Technology and Innovation",
+      description:
+        "The Americas contribute to global innovation in software, biotechnology, aerospace, digital finance, telecommunications, agriculture and artificial intelligence. Technology development varies across countries and regions.",
+      topics: [
+        "Software and digital services",
+        "Artificial intelligence",
+        "Biotechnology and medical innovation",
+        "Aerospace and engineering",
+        "Agricultural technology"
+      ]
+    },
+
+    manufacturingAndEconomy: {
+      title: "Manufacturing and Economic Activities",
+      description:
+        "Economic activities across the Americas include manufacturing, agriculture, energy, mining, tourism, finance, trade and technology. Regional economies are connected through international trade and investment.",
+      topics: [
+        "Automobile and industrial manufacturing",
+        "Agriculture and food processing",
+        "Energy and mineral resources",
+        "Tourism and financial services",
+        "International trade and logistics"
+      ]
+    },
+
+    developmentChallenges: {
+      title: "Development Challenges and Opportunities",
+      description:
+        "Countries across the Americas face different challenges involving inequality, infrastructure, environmental protection, public health, education and economic development. Opportunities include regional cooperation, innovation and sustainable investment.",
+      topics: [
+        "Economic and social inequality",
+        "Infrastructure and urban development",
+        "Climate change and biodiversity protection",
+        "Education and healthcare access",
+        "Regional cooperation and sustainable growth"
+      ]
+    }
+  },
+
+  oceania: {
+    name: "Oceania",
+    subtitle: "Island nations, unique ecosystems and cultural heritage",
+
+    overview:
+      "Oceania includes Australia, New Zealand, Papua New Guinea and the Pacific Island nations and territories. The region is known for its island geography, Indigenous cultures, marine ecosystems and diverse societies. Its countries face important questions involving climate resilience, sustainable development and ocean conservation.",
+
+    geography: {
+      title: "Geography and Environment",
+      description:
+        "Oceania includes continental landmasses, volcanic islands, coral atolls, tropical forests, deserts and extensive marine environments. The Pacific Ocean strongly influences its climate, ecosystems, transport and livelihoods.",
+      topics: [
+        "Australian deserts and landscapes",
+        "New Zealand's mountains and coastlines",
+        "Pacific islands and coral atolls",
+        "Coral reefs and marine biodiversity",
+        "Climate change and rising sea levels"
+      ]
+    },
+
+    history: {
+      title: "History and Heritage",
+      description:
+        "Oceania's history includes ancient Indigenous societies, Pacific navigation and settlement, European exploration and colonization, independence movements and the development of modern Pacific states.",
+      topics: [
+        "Aboriginal Australian histories",
+        "Māori history and heritage",
+        "Pacific navigation and settlement",
+        "European exploration and colonization",
+        "Pacific independence and nation-building"
+      ]
+    },
+
+    peopleAndCulture: {
+      title: "People and Culture",
+      description:
+        "Oceania has rich cultural traditions, including Indigenous Australian, Māori, Melanesian, Micronesian and Polynesian cultures. Community relationships, oral traditions, dance, music, crafts and connections to land and ocean are important across many societies.",
+      topics: [
+        "Indigenous Australian cultures",
+        "Māori traditions",
+        "Melanesian, Micronesian and Polynesian heritage",
+        "Traditional music, dance and storytelling",
+        "Contemporary Pacific arts and literature"
+      ]
+    },
+
+    languages: {
+      title: "Languages",
+      description:
+        "Oceania has considerable linguistic diversity. English and French are used in several national and regional contexts, while hundreds of Indigenous and Pacific languages remain important to community life and cultural heritage.",
+      examples: [
+        "English",
+        "Māori",
+        "Samoan",
+        "Tongan",
+        "Fijian",
+        "Tok Pisin",
+        "Bislama",
+        "Tahitian"
+      ]
+    },
+
+    educationAndResearch: {
+      title: "Education and Scientific Research",
+      description:
+        "Research institutions in Oceania contribute to marine science, climate research, medicine, agriculture, biodiversity and environmental protection. Access to higher education and research infrastructure differs across the region.",
+      topics: [
+        "Universities and higher education",
+        "Marine and ocean research",
+        "Climate and environmental science",
+        "Medical and public health research",
+        "Agricultural and biodiversity research"
+      ]
+    },
+
+    healthcare: {
+      title: "Healthcare and Public Health",
+      description:
+        "Healthcare systems across Oceania range from established national services to smaller island systems facing geographic and resource constraints. Public health priorities include non-communicable diseases, infectious diseases, maternal health and access to essential services.",
+      topics: [
+        "Primary healthcare services",
+        "Non-communicable disease prevention",
+        "Infectious disease control",
+        "Maternal and child health",
+        "Healthcare access in remote communities"
+      ]
+    },
+
+    technology: {
+      title: "Technology and Innovation",
+      description:
+        "Technology development in Oceania includes digital connectivity, renewable energy, marine technology, agricultural innovation and scientific research. Geographic distance and infrastructure limitations influence access to digital services in some Pacific communities.",
+      topics: [
+        "Digital connectivity",
+        "Renewable energy",
+        "Marine and ocean technology",
+        "Agricultural innovation",
+        "Scientific and environmental technology"
+      ]
+    },
+
+    manufacturingAndEconomy: {
+      title: "Manufacturing and Economic Activities",
+      description:
+        "Oceania's economies include agriculture, fisheries, mining, tourism, manufacturing, education and services. Pacific Island economies often depend on a combination of tourism, fisheries, remittances and international partnerships.",
+      topics: [
+        "Agriculture and food production",
+        "Fishing and marine resources",
+        "Mining and natural resources",
+        "Tourism and hospitality",
+        "Trade and service industries"
+      ]
+    },
+
+    developmentChallenges: {
+      title: "Development Challenges and Opportunities",
+      description:
+        "Oceania faces development challenges involving climate change, rising sea levels, geographic isolation, infrastructure costs and economic vulnerability. Opportunities include regional cooperation, renewable energy, sustainable tourism and ocean conservation.",
+      topics: [
+        "Climate resilience and rising sea levels",
+        "Infrastructure and connectivity",
+        "Food and energy security",
+        "Sustainable tourism",
+        "Ocean conservation and regional cooperation"
+      ]
+    }
+  }
+};
+
