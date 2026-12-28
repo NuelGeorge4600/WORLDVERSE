@@ -1,11 +1,12 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
   Globe2,
   BookOpen,
-  Compass
+  Compass,
+  Search
 } from "lucide-react";
 
 import { getContinentByName } from "../data/continents.js";
@@ -35,6 +36,7 @@ function ContinentPage() {
   : null;
 
   const [countries, setCountries] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
@@ -73,12 +75,21 @@ function ContinentPage() {
   }, [continent]);
 
   useEffect(() => {
-    const controller = new AbortController();
+  const controller = new AbortController();
 
-    loadCountries(controller.signal);
+  loadCountries(controller.signal);
 
-    return () => controller.abort();
-  }, [loadCountries, retryCount]);
+  return () => controller.abort();
+}, [loadCountries, retryCount]);
+  
+  const filteredCountries = useMemo(
+  () => searchCountries(countries, searchTerm),
+  [countries, searchTerm]
+);
+
+useEffect(() => {
+  setSearchTerm("");
+}, [region]);
 
   if (!continent || !content || !additionalContent) {
     return (
@@ -170,6 +181,25 @@ function ContinentPage() {
           </div>
         </div>
       </section>
+
+      {/* CONTINENT COUNTRY SEARCH */}
+<section className="mx-auto max-w-7xl px-6 pt-10">
+  <div className="relative">
+    <Search
+      size={20}
+      className="absolute left-5 top-1/2 -translate-y-1/2 text-[#D6A85F]"
+    />
+
+    <input
+      type="search"
+      value={searchTerm}
+      onChange={(event) => setSearchTerm(event.target.value)}
+      placeholder={`Search ${continent.name} by country, capital or country code...`}
+      aria-label={`Search countries in ${continent.name}`}
+      className="w-full rounded-xl border border-white/10 bg-[#172633] py-4 pl-14 pr-5 text-[#F2EDE3] outline-none transition placeholder:text-[#A6B4BD] focus:border-[#D6A85F]"
+    />
+  </div>
+</section>
 
       {/* OVERVIEW */}
       <section className="mx-auto max-w-7xl px-6 py-20">
@@ -332,7 +362,7 @@ function ContinentPage() {
 
           {!loading && !error && (
             <span className="rounded-full border border-[#D6A85F]/30 px-4 py-2 text-sm text-[#D6A85F]">
-              {countries.length} countries found
+              {filteredCountries.length} countries found
             </span>
           )}
 
@@ -367,15 +397,24 @@ function ContinentPage() {
         )}
 
         {!loading && !error && countries.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {countries.map((country) => (
-              <CountryCard
-                key={country.alpha3Code}
-                country={country}
-              />
-            ))}
-          </div>
-        )}
+  <>
+    {filteredCountries.length === 0 ? (
+      <p className="mb-6 text-sm text-[#A6B4BD]">
+        No countries match "{searchTerm}". Try another country name,
+        capital city or country code.
+      </p>
+    ) : (
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredCountries.map((country) => (
+          <CountryCard
+            key={country.alpha3Code}
+            country={country}
+          />
+        ))}
+      </div>
+    )}
+  </>
+)}
 
       </section>
 
