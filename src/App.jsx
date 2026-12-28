@@ -1,11 +1,13 @@
+
 import React from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 
 import HomePage from "./pages/HomePage.jsx";
 import ExplorePage from "./pages/ExplorePage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
 import ContinentPage from "./pages/ContinentPage.jsx";
 import CountryPage from "./pages/CountryPage.jsx";
 
@@ -24,12 +26,12 @@ function NotFoundPage() {
         The page you are looking for does not exist or may have moved.
       </p>
 
-      <a
-        href="/"
+      <Link
+        to="/"
         className="mt-7 rounded-full bg-[#D6A85F] px-7 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#E6BE80]"
       >
         Return Home
-      </a>
+      </Link>
     </main>
   );
 }
@@ -41,19 +43,10 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-
         <Route path="/explore" element={<ExplorePage />} />
-
-        <Route
-          path="/region/:region"
-          element={<ContinentPage />}
-        />
-
-        <Route
-          path="/country/:code"
-          element={<CountryPage />}
-        />
-
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/region/:region" element={<ContinentPage />} />
+        <Route path="/country/:code" element={<CountryPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
