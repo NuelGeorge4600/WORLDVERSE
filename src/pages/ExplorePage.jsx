@@ -1,13 +1,12 @@
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   Search,
   SlidersHorizontal,
   X,
   Globe2,
   Compass,
-  ArrowRight,
-  BookOpen
+  ArrowRight
 } from "lucide-react";
 
 import { continents } from "../data/continents.js";
@@ -82,16 +81,13 @@ function ExplorePage() {
 
   return (
     <div className="min-h-screen bg-[#101820] text-[#F2EDE3]">
-
       <main>
 
         {/* EXPLORE HERO */}
         <section className="relative overflow-hidden border-b border-white/10 bg-[#14212B]">
-
           <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#D6A85F]/10 blur-3xl" />
 
           <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32">
-
             <p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#D6A85F]">
               <Compass size={17} />
               Your journey begins here
@@ -111,13 +107,12 @@ function ExplorePage() {
             </p>
 
             <a
-              href="#continents"
+              href="#countries"
               className="inline-flex items-center gap-3 rounded-full bg-[#D6A85F] px-7 py-4 text-sm font-bold text-[#101820] transition hover:bg-[#E6BE80]"
             >
-              Discover the continents
+              Discover countries
               <ArrowRight size={18} />
             </a>
-
           </div>
         </section>
 
@@ -126,7 +121,6 @@ function ExplorePage() {
           id="countries"
           className="mx-auto max-w-7xl px-6 py-20"
         >
-
           <div className="mb-10">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
               Country directory
@@ -144,9 +138,7 @@ function ExplorePage() {
 
           {/* SEARCH AND FILTERS */}
           <div className="mb-10 rounded-2xl border border-white/10 bg-[#172633] p-5 md:p-7">
-
             <div className="grid gap-5 md:grid-cols-[1fr_260px]">
-
               <div>
                 <label
                   htmlFor="country-search"
@@ -156,7 +148,6 @@ function ExplorePage() {
                 </label>
 
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#101820] px-4 py-3 focus-within:border-[#D6A85F]/60">
-
                   <Search
                     size={19}
                     className="shrink-0 text-[#D6A85F]"
@@ -183,7 +174,6 @@ function ExplorePage() {
                       <X size={18} />
                     </button>
                   )}
-
                 </div>
               </div>
 
@@ -219,11 +209,9 @@ function ExplorePage() {
                   ))}
                 </select>
               </div>
-
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-
               <p className="text-sm text-[#A6B4BD]">
                 {loading
                   ? "Loading country records..."
@@ -240,9 +228,7 @@ function ExplorePage() {
                   Clear filters
                 </button>
               )}
-
             </div>
-
           </div>
 
           {/* COUNTRY RESULTS */}
@@ -259,7 +245,6 @@ function ExplorePage() {
 
           {!loading && !error && filteredCountries.length === 0 && (
             <div className="rounded-2xl border border-white/10 bg-[#172633] px-6 py-16 text-center">
-
               <Globe2
                 size={42}
                 className="mx-auto mb-5 text-[#D6A85F]"
@@ -280,7 +265,6 @@ function ExplorePage() {
               >
                 Clear filters
               </button>
-
             </div>
           )}
 
@@ -294,65 +278,60 @@ function ExplorePage() {
               ))}
             </div>
           )}
-
         </section>
-
-      </main>
-
-    </div>
-  );
-}
 
         {/* CONTINENT EXPLORATION */}
         <section
           id="continents"
-          className="mx-auto max-w-7xl px-6 py-20"
+          className="border-y border-white/10 bg-[#14212B]"
         >
+          <div className="mx-auto max-w-7xl px-6 py-20">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
+                  Explore by continent
+                </p>
 
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+                <h2 className="font-serif text-3xl md:text-5xl">
+                  Five regions. One world.
+                </h2>
 
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
-                Explore by continent
-              </p>
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-[#A6B4BD]">
+                  Begin with a continent to discover its countries,
+                  geographical features, history, languages, people,
+                  education, healthcare and economic activities.
+                </p>
+              </div>
 
-              <h2 className="font-serif text-3xl md:text-5xl">
-                Five regions. One world.
-              </h2>
-
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#A6B4BD]">
-                Begin with a continent to discover its countries,
-                geographical features, history, languages, people,
-                education, healthcare and economic activities.
-              </p>
+              <span className="flex items-center gap-2 text-sm text-[#A6B4BD]">
+                <Globe2 size={18} className="text-[#D6A85F]" />
+                Five continents
+              </span>
             </div>
 
-            <span className="flex items-center gap-2 text-sm text-[#A6B4BD]">
-              <Globe2 size={18} className="text-[#D6A85F]" />
-              Five continents
-            </span>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {continents.map((continent) => {
+                const count = countries.filter(
+                  (country) =>
+                    country.region === continent.apiRegion &&
+                    country.independent === true
+                ).length;
 
+                return (
+                  <ContinentCard
+                    key={continent.id}
+                    continent={continent}
+                    countryCount={count}
+                  />
+                );
+              })}
+            </div>
           </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {continents.map((continent) => {
-              const count = countries.filter(
-                (country) =>
-                  country.region === continent.apiRegion &&
-                  country.independent === true
-              ).length;
-
-              return (
-                <ContinentCard
-                  key={continent.id}
-                  continent={continent}
-                  countryCount={count}
-                />
-              );
-            })}
-          </div>
-
         </section>
-        
-export default ExplorePage;
 
+      </main>
+    </div>
+  );
+}
+
+export default ExplorePage;
