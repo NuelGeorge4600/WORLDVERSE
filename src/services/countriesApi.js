@@ -161,8 +161,9 @@ export const fetchCountriesByContinent = async (
     .sort((a, b) => a.name.localeCompare(b.name));
 };
 
+
 /**
- * Search countries using either their name or capital city.
+ * Search countries by name, capital city or ISO country code.
  */
 export const searchCountries = (countries, searchTerm) => {
   const query = normalizeText(searchTerm);
@@ -180,9 +181,18 @@ export const searchCountries = (countries, searchTerm) => {
 
     const capitalName = normalizeText(capital);
 
+    const alpha2Code = normalizeText(country.alpha2Code);
+    const alpha3Code = normalizeText(country.alpha3Code);
+    const cca2 = normalizeText(country.cca2);
+    const cca3 = normalizeText(country.cca3);
+
     return (
       countryName.includes(query) ||
-      capitalName.includes(query)
+      capitalName.includes(query) ||
+      alpha2Code.includes(query) ||
+      alpha3Code.includes(query) ||
+      cca2.includes(query) ||
+      cca3.includes(query)
     );
   });
 };
