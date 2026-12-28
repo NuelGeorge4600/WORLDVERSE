@@ -10,6 +10,11 @@ import {
 
 import { getContinentByName } from "../data/continents.js";
 import { getContinentContent } from "../data/continentContent.js";
+
+import {
+  getContinentAdditionalContent
+} from "../data/continentAdditionalContent.js";
+
 import { fetchCountriesByContinent } from "../services/countriesApi.js";
 
 import CountryCard from "../components/CountryCard.jsx";
@@ -24,6 +29,10 @@ function ContinentPage() {
   const content = continent
     ? getContinentContent(continent.id)
     : null;
+
+  const additionalContent = continent
+  ? getContinentAdditionalContent(continent.id)
+  : null;
 
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -71,7 +80,7 @@ function ContinentPage() {
     return () => controller.abort();
   }, [loadCountries, retryCount]);
 
-  if (!continent || !content) {
+  if (!continent || !content || !additionalContent) {
     return (
       <main className="min-h-screen bg-[#101820] px-6 py-24 text-center text-[#F2EDE3]">
         <Globe2
@@ -100,16 +109,18 @@ function ContinentPage() {
   }
 
   const sections = [
-    content.geography,
-    content.history,
-    content.peopleAndCulture,
-    content.languages,
-    content.educationAndResearch,
-    content.healthcare,
-    content.technology,
-    content.manufacturingAndEconomy,
-    content.developmentChallenges
-  ];
+  content.geography,
+  content.history,
+  content.peopleAndCulture,
+  content.languages,
+  additionalContent?.religion,
+  additionalContent?.government,
+  content.educationAndResearch,
+  content.healthcare,
+  content.technology,
+  content.manufacturingAndEconomy,
+  content.developmentChallenges
+].filter(Boolean);
 
   return (
     <main className="min-h-screen bg-[#101820] text-[#F2EDE3]">
@@ -190,8 +201,8 @@ function ContinentPage() {
             </div>
 
             <p className="mb-6 text-sm leading-7 text-[#A6B4BD]">
-              Discover its geography, history, people, languages,
-              education, healthcare, technology and economic activities.
+              Discover its geography, history, people, languages, religions,
+              government systems, education, healthcare, technology and economy.
             </p>
 
             <a
