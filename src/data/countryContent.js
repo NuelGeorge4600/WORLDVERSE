@@ -6,6 +6,10 @@
 
 export const countryContent = {
 
+  // ==========================================
+  // AFRICA
+  // ==========================================
+
   DZA: {
     name: "Algeria",
     lastVerified: "28 December 2026",
@@ -2087,6 +2091,9 @@ ZAF: {
   },
 };
 
+// ==========================================
+  // ASIA
+  // ==========================================
 
   AFG: {
     name: "Afghanistan",
@@ -3584,48 +3591,6 @@ ZAF: {
     ],
   },
 
-  RUS: {
-    name: "Russia",
-    lastVerified: "28 December 2026",
-    sections: [
-      {
-        id: "overview",
-        title: "Country Overview and Geography",
-        description:
-          "Russia is a transcontinental country spanning Eastern Europe and northern Asia. It borders numerous countries and has coastlines along the Arctic, Pacific, Baltic and Black Seas. Its Asian territory includes Siberian forests, extensive plains, mountain ranges and major river systems. Moscow is the capital.",
-      },
-      {
-        id: "technology",
-        title: "Technology and Innovation",
-        description:
-          "Russia has established capabilities in aerospace, nuclear engineering, software development, cybersecurity, artificial intelligence and scientific research. Its technology ecosystem includes universities, state research institutions and domestic technology companies, although international restrictions have affected access to some technologies and markets.",
-        topics: [
-          "Aerospace and space technology",
-          "Artificial intelligence and software development",
-          "Cybersecurity and information technology",
-          "Nuclear engineering and energy technology",
-          "Robotics and industrial automation",
-          "Scientific research and advanced manufacturing",
-        ],
-        examples: [
-          "Roscosmos space programme",
-          "Yandex technology and digital services",
-          "Kaspersky cybersecurity products",
-          "Domestic artificial intelligence and software research",
-        ],
-        institutions: [
-          "Ministry of Digital Development, Communications and Mass Media",
-          "Russian Academy of Sciences",
-          "Roscosmos State Corporation",
-        ],
-        sources: [
-          { name: "Roscosmos", url: "https://www.roscosmos.ru/" },
-          { name: "Russian Academy of Sciences", url: "https://www.ras.ru/" },
-        ],
-      },
-    ],
-  },
-
   LKA: {
     name: "Sri Lanka",
     lastVerified: "28 December 2026",
@@ -4115,6 +4080,10 @@ YEM: {
     ],
   },
 };
+
+ // ==========================================
+  // AMERICAS (NORTH, CENTRAL, SOUTH & CARIBBEAN)
+  // ==========================================
 
   ATG: {
     name: "Antigua and Barbuda",
@@ -5228,6 +5197,11 @@ YEM: {
     ],
   },
 
+
+// ==========================================
+  // EUROPE
+  // ==========================================
+
     ALB: {
     name: "Albania",
     lastVerified: "28 December 2026",
@@ -6243,6 +6217,11 @@ YEM: {
       }
     ]
   },
+
+
+ // ==========================================
+  // OCEANIA
+  // ==========================================
 
   AUS: {
     name: "Australia",
