@@ -11,7 +11,8 @@ import {
 const navigationLinks = [
   { label: "Home", path: "/" },
   { label: "Explore", path: "/explore" },
-  { label: "About", path: "/#about" }
+  { label: "Continents", path: "/explore#continents" },
+  { label: "About", path: "/about" }
 ];
 
 function Navbar() {
@@ -27,11 +28,22 @@ function Navbar() {
       return location.pathname === "/";
     }
 
+    if (path === "/about") {
+      return location.pathname === "/about";
+    }
+
     if (path === "/explore") {
       return (
         location.pathname === "/explore" ||
         location.pathname.startsWith("/region/") ||
         location.pathname.startsWith("/country/")
+      );
+    }
+
+    if (path === "/explore#continents") {
+      return (
+        location.pathname.startsWith("/region/") ||
+        location.pathname === "/explore"
       );
     }
 
@@ -44,7 +56,7 @@ function Navbar() {
         className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8"
         aria-label="Main navigation"
       >
-        {/* Logo */}
+
         <Link
           to="/"
           onClick={closeMenu}
@@ -64,7 +76,6 @@ function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop navigation */}
         <div className="hidden items-center gap-8 md:flex">
           {navigationLinks.map((link) => (
             <NavLink
@@ -91,7 +102,6 @@ function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile menu button */}
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -104,13 +114,13 @@ function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile navigation panel */}
       {menuOpen && (
         <div
           id="mobile-navigation"
           className="border-t border-white/10 bg-[#101820] px-5 py-5 md:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-2">
+
             {navigationLinks.map((link) => (
               <NavLink
                 key={link.label}
@@ -136,6 +146,7 @@ function Navbar() {
               Start Exploring
               <ChevronRight size={17} />
             </Link>
+
           </div>
         </div>
       )}
