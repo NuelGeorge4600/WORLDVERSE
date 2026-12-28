@@ -10,9 +10,9 @@ import {
 
 const navigationLinks = [
   { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
   { label: "Explore", path: "/explore" },
-  { label: "Continents", path: "/explore#continents" },
-  { label: "About", path: "/about" }
+  { label: "Continents", path: "/explore#continents" }
 ];
 
 function Navbar() {
