@@ -121,105 +121,6 @@ function ExplorePage() {
           </div>
         </section>
 
-        {/* CONTINENT EXPLORATION */}
-        <section
-          id="continents"
-          className="mx-auto max-w-7xl px-6 py-20"
-        >
-
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
-
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
-                Explore by continent
-              </p>
-
-              <h2 className="font-serif text-3xl md:text-5xl">
-                Five regions. One world.
-              </h2>
-
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#A6B4BD]">
-                Begin with a continent to discover its countries,
-                geographical features, history, languages, people,
-                education, healthcare and economic activities.
-              </p>
-            </div>
-
-            <span className="flex items-center gap-2 text-sm text-[#A6B4BD]">
-              <Globe2 size={18} className="text-[#D6A85F]" />
-              Five continents
-            </span>
-
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {continents.map((continent) => {
-              const count = countries.filter(
-                (country) =>
-                  country.region === continent.apiRegion &&
-                  country.independent === true
-              ).length;
-
-              return (
-                <ContinentCard
-                  key={continent.id}
-                  continent={continent}
-                  countryCount={count}
-                />
-              );
-            })}
-          </div>
-
-        </section>
-
-        {/* ABOUT WORLDVERSE */}
-        <section
-          id="about"
-          className="border-y border-white/10 bg-[#14212B]"
-        >
-
-          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
-
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
-                About WORLDVERSE
-              </p>
-
-              <h2 className="mb-6 font-serif text-3xl md:text-4xl">
-                More than a country directory.
-              </h2>
-
-              <p className="text-sm leading-8 text-[#A6B4BD]">
-                WORLDVERSE is an educational country exploration
-                platform designed to make geographical and national
-                information easier to discover. Explore countries
-                through their locations, populations, languages,
-                cultures and connections with other parts of the world.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-[#172633] p-8">
-
-              <BookOpen
-                size={30}
-                className="mb-5 text-[#D6A85F]"
-              />
-
-              <h3 className="mb-4 font-serif text-2xl">
-                Learn as you explore
-              </h3>
-
-              <p className="text-sm leading-7 text-[#A6B4BD]">
-                Every continent provides an educational introduction,
-                while individual country profiles present available
-                national information and geographical details.
-              </p>
-
-            </div>
-
-          </div>
-        </section>
-
         {/* COUNTRY DIRECTORY */}
         <section
           id="countries"
@@ -402,5 +303,56 @@ function ExplorePage() {
   );
 }
 
+        {/* CONTINENT EXPLORATION */}
+        <section
+          id="continents"
+          className="mx-auto max-w-7xl px-6 py-20"
+        >
+
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
+                Explore by continent
+              </p>
+
+              <h2 className="font-serif text-3xl md:text-5xl">
+                Five regions. One world.
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#A6B4BD]">
+                Begin with a continent to discover its countries,
+                geographical features, history, languages, people,
+                education, healthcare and economic activities.
+              </p>
+            </div>
+
+            <span className="flex items-center gap-2 text-sm text-[#A6B4BD]">
+              <Globe2 size={18} className="text-[#D6A85F]" />
+              Five continents
+            </span>
+
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {continents.map((continent) => {
+              const count = countries.filter(
+                (country) =>
+                  country.region === continent.apiRegion &&
+                  country.independent === true
+              ).length;
+
+              return (
+                <ContinentCard
+                  key={continent.id}
+                  continent={continent}
+                  countryCount={count}
+                />
+              );
+            })}
+          </div>
+
+        </section>
+        
 export default ExplorePage;
 
