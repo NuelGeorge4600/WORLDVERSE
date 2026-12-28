@@ -38,26 +38,29 @@ function ContinentPage() {
 
     setLoading(true);
     setError("");
-
+    
     try {
       const data = await fetchCountriesByContinent(
         continent.name,
         { signal }
       );
 
-      setCountries(data);
-   } catch (err) {
-  if (err.name !== "AbortError") {
-    setCountries([]);
-    setError(
-      err.message || "Unable to load countries for this continent."
-    );
-  }
-    }  finally {
+      if (!signal.aborted) {
+        setCountries(data);
+      }
+    } catch (err) {
+      if (err.name !== "AbortError" && !signal.aborted) {
+        setCountries([]);
+        setError(
+          err.message || "Unable to load countries for this continent."
+        );
+      }
+    } finally {
       if (!signal.aborted) {
         setLoading(false);
       }
     }
+    
   }, [continent]);
 
   useEffect(() => {
