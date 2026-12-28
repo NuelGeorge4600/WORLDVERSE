@@ -42,8 +42,8 @@ function Navbar() {
 
     if (path === "/explore#continents") {
       return (
-        location.pathname.startsWith("/region/") ||
-        location.pathname === "/explore"
+        location.pathname === "/explore" &&
+        location.hash === "#continents"
       );
     }
 
