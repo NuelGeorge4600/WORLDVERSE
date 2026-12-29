@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, MapPin, Users } from "lucide-react";
 
 const formatPopulation = (population) => {
@@ -30,6 +30,10 @@ const getCapital = (capital) => {
 };
 
 function CountryCard({ country }) {
+  const location = useLocation();
+
+const returnTo = location.pathname + location.search;
+  
   if (!country) {
     return null;
   }
@@ -52,7 +56,8 @@ function CountryCard({ country }) {
 
   return (
     <Link
-      to={`/country/${encodeURIComponent(countryCode)}`}
+  to={`/country/${encodeURIComponent(countryCode)}`}
+  state={{ from: returnTo }}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#172633] transition-all duration-300 hover:-translate-y-1 hover:border-[#D6A85F]/50 hover:shadow-xl hover:shadow-black/20"
       aria-label={`View ${countryName} country profile`}
     >
