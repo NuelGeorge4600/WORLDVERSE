@@ -16,7 +16,10 @@ import {
   getContinentAdditionalContent
 } from "../data/continentAdditionalContent.js";
 
-import { fetchCountriesByContinent } from "../services/countriesApi.js";
+import {
+  fetchCountriesByContinent,
+  searchCountries
+} from "../services/countriesApi.js";
 
 import CountryCard from "../components/CountryCard.jsx";
 import LoadingState from "../components/LoadingState.jsx";
