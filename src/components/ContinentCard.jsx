@@ -21,7 +21,7 @@ function ContinentCard({ continent, countryCount }) {
       <img
   src={continent.image}
   alt={`${continent.name} landscape`}
-  loading="lazy"
+  loading="eager"
   decoding="async"
   fetchPriority="low"
   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
