@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -39,7 +39,9 @@ function ContinentPage() {
   : null;
 
   const [countries, setCountries] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchTerm = searchParams.get("q") || "";
+  const [searchInput, setSearchInput] = useState(searchTerm);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
@@ -85,14 +87,35 @@ function ContinentPage() {
   return () => controller.abort();
 }, [loadCountries, retryCount]);
   
-  const filteredCountries = useMemo(
+  useEffect(() => {
+  setSearchInput(searchTerm);
+}, [searchTerm]);
+
+useEffect(() => {
+  setSearchParams({});
+}, [region]);
+
+const filteredCountries = useMemo(
   () => searchCountries(countries, searchTerm),
   [countries, searchTerm]
 );
 
-useEffect(() => {
-  setSearchTerm("");
-}, [region]);
+const handleSearch = (event) => {
+  event.preventDefault();
+
+  const query = searchInput.trim();
+
+  if (query) {
+    setSearchParams({ q: query });
+  } else {
+    setSearchParams({});
+  }
+};
+
+const clearSearch = () => {
+  setSearchInput("");
+  setSearchParams({});
+};
 
   if (!continent || !content || !additionalContent) {
     return (
@@ -187,24 +210,101 @@ useEffect(() => {
 
       {/* CONTINENT COUNTRY SEARCH */}
 <section className="mx-auto max-w-7xl px-6 pt-10">
-  <div className="relative">
-    <Search
-      size={20}
-      className="absolute left-5 top-1/2 -translate-y-1/2 text-[#D6A85F]"
-    />
+  <form
+    onSubmit={handleSearch}
+    className="flex flex-col gap-3 sm:flex-row"
+  >
+    <div className="relative flex-1">
+      <Search
+        size={20}
+        className="absolute left-5 top-1/2 -translate-y-1/2 text-[#D6A85F]"
+      />
 
-    <input
-      type="search"
-      value={searchTerm}
-      onChange={(event) => setSearchTerm(event.target.value)}
-      placeholder={`Search ${continent.name} by country, capital or country code...`}
-      aria-label={`Search countries in ${continent.name}`}
-      className="w-full rounded-xl border border-white/10 bg-[#172633] py-4 pl-14 pr-5 text-[#F2EDE3] outline-none transition placeholder:text-[#A6B4BD] focus:border-[#D6A85F]"
-    />
-  </div>
+      <input
+        type="search"
+        value={searchInput}
+        onChange={(event) => setSearchInput(event.target.value)}
+        placeholder={`Search ${continent.name} by country, capital or country code...`}
+        aria-label={`Search countries in ${continent.name}`}
+        className="w-full rounded-xl border border-white/10 bg-[#172633] py-4 pl-14 pr-5 text-[#F2EDE3] outline-none transition placeholder:text-[#A6B4BD] focus:border-[#D6A85F]"
+      />
+    </div>
+
+    <button
+      type="submit"
+      className="rounded-xl bg-[#D6A85F] px-8 py-4 font-semibold text-[#101820] transition hover:bg-[#E6BE80]"
+    >
+      Search
+    </button>
+
+    {searchInput && (
+      <button
+        type="button"
+        onClick={clearSearch}
+        className="rounded-xl border border-white/10 px-6 py-4 text-sm text-[#F2EDE3] transition hover:border-[#D6A85F] hover:text-[#D6A85F]"
+      >
+        Clear
+      </button>
+    )}
+  </form>
 </section>
 
+{/* SEARCH RESULTS */}
+{searchTerm && (
+  <section className="mx-auto max-w-7xl px-6 py-10">
+    <div className="mb-8">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#D6A85F]">
+        Search results
+      </p>
+
+      <h2 className="font-serif text-3xl text-[#F2EDE3]">
+        Results for "{searchTerm}"
+      </h2>
+    </div>
+
+    {loading && (
+      <LoadingState message={`Searching ${continent.name}...`} />
+    )}
+
+    {!loading && error && (
+      <ErrorState
+        message={error}
+        onRetry={() => setRetryCount((count) => count + 1)}
+      />
+    )}
+
+    {!loading && !error && filteredCountries.length === 0 && (
+      <div className="rounded-2xl border border-white/10 bg-[#172633] px-6 py-14 text-center">
+        <Globe2
+          size={40}
+          className="mx-auto mb-5 text-[#D6A85F]"
+        />
+
+        <h3 className="mb-3 font-serif text-2xl">
+          No matching countries found
+        </h3>
+
+        <p className="text-sm text-[#A6B4BD]">
+          Try another country name, capital city or country code.
+        </p>
+      </div>
+    )}
+
+    {!loading && !error && filteredCountries.length > 0 && (
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredCountries.map((country) => (
+          <CountryCard
+            key={country.alpha3Code}
+            country={country}
+          />
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
       {/* OVERVIEW */}
+      {!searchTerm && (
       <section className="mx-auto max-w-7xl px-6 py-20">
 
         <div className="grid gap-12 md:grid-cols-[1.2fr_0.8fr]">
@@ -249,8 +349,10 @@ useEffect(() => {
 
         </div>
       </section>
+      )}
 
       {/* EDUCATIONAL SECTIONS */}
+      {!searchTerm && (
       <section className="border-y border-white/10 bg-[#14212B]">
         <div className="mx-auto max-w-7xl px-6 py-20">
 
@@ -339,9 +441,11 @@ useEffect(() => {
           </div>
         </div>
       </section>
+      )}
 
       {/* COUNTRY LIST */}
-      <section
+      {!searchTerm && (
+      <section 
         id="countries"
         className="mx-auto max-w-7xl px-6 py-20"
       >
@@ -418,8 +522,8 @@ useEffect(() => {
     )}
   </>
 )}
-
-      </section>
+</section>
+)}
 
     </main>
   );
