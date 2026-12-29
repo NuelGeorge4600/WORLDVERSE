@@ -541,8 +541,8 @@ export const countryContent = {
       {
         id: "technology",
         title: "Technology and Innovation",
-        description: "Abidjan is a major technology and startup
-          centre in Francophone West Africa. Mobile money, fintech, telecoms, e-commerce and digital public services are prominent areas of activity.",
+        description: `Abidjan is a major technology and startup
+        centre in Francophone West Africa. Mobile money, fintech, telecoms, e-commerce and digital public services ...`,
         topics: [
           "Telecommunications and internet connectivity",
           "Software development and digital services",
