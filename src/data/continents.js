@@ -6,7 +6,6 @@ export const continents = [
     slug: "Africa",
     countryCount: 54,
     image:
-      image:
        "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "A continent of extraordinary diversity",
     introduction:
