@@ -91,10 +91,6 @@ function ContinentPage() {
   setSearchInput(searchTerm);
 }, [searchTerm]);
 
-useEffect(() => {
-  setSearchParams({});
-}, [region]);
-
 const filteredCountries = useMemo(
   () => searchCountries(countries, searchTerm),
   [countries, searchTerm]
