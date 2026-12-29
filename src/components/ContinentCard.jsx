@@ -19,11 +19,13 @@ function ContinentCard({ continent, countryCount }) {
       aria-label={`Explore ${continent.name}`}
     >
       <img
-        src={continent.image}
-        alt={`${continent.name} landscape`}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-      />
+  src={continent.image}
+  alt={`${continent.name} landscape`}
+  loading="lazy"
+  decoding="async"
+  fetchPriority="low"
+  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+/>
 
       <div className="absolute inset-0 bg-gradient-to-t from-[#101820] via-[#101820]/55 to-transparent" />
 
