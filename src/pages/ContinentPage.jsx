@@ -102,7 +102,6 @@ const filteredCountries = useMemo(
 
 const handleSearch = (event) => {
   event.preventDefault();
-
   const query = searchInput.trim();
 
   if (query) {
