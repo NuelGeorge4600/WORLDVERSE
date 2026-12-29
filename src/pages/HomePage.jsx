@@ -12,13 +12,15 @@ function HomePage() {
     <main className="min-h-screen bg-[#101820] text-[#F2EDE3]">
 
       <section className="relative flex min-h-[650px] items-center overflow-hidden md:min-h-[760px]">
-
-        <img
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85"
-          alt="Dramatic mountain landscape representing world exploration"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-
+        
+    <img
+      src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=75"
+      alt="Dramatic mountain landscape representing world exploration"
+      fetchPriority="high"
+      decoding="async"
+      className="absolute inset-0 h-full w-full object-cover"
+     />
+  
         <div className="absolute inset-0 bg-gradient-to-r from-[#101820] via-[#101820]/85 to-[#101820]/30" />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#101820] via-transparent to-[#101820]/30" />
