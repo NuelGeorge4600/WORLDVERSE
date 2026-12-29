@@ -1,6 +1,6 @@
 import { getCountryContent } from "../data/countryContent.js";
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Globe2,
@@ -153,6 +153,8 @@ function InformationCard({ icon: Icon, title, value }) {
 
 function CountryPage() {
   const { code } = useParams();
+  const location = useLocation();
+  const returnTo = location.state?.from || "/explore";
 
   const [country, setCountry] = useState(null);
   const [neighbours, setNeighbours] = useState([]);
@@ -241,7 +243,7 @@ function CountryPage() {
 
           <div className="mt-8 text-center">
             <Link
-              to="/explore"
+             to={returnTo}
               className="inline-flex items-center gap-2 text-sm text-[#D6A85F]"
             >
               <ArrowLeft size={17} />
@@ -270,7 +272,7 @@ function CountryPage() {
         </p>
 
         <Link
-          to="/explore"
+         to={returnTo}
           className="rounded-full bg-[#D6A85F] px-6 py-3 font-semibold text-[#101820]"
         >
           Back to Explore
@@ -314,8 +316,8 @@ const educationalContent = getCountryContent(
       <section className="border-b border-white/10 bg-[#14212B]">
         <div className="mx-auto max-w-7xl px-6 pb-16 pt-32">
 
-          <Link
-            to="/explore"
+        <Link
+        to={returnTo}
             className="mb-12 inline-flex items-center gap-2 text-sm text-[#A6B4BD] transition hover:text-[#D6A85F]"
           >
             <ArrowLeft size={17} />
@@ -697,7 +699,7 @@ const educationalContent = getCountryContent(
             </div>
 
             <Link
-              to="/explore"
+            to={returnTo}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D6A85F] px-7 py-4 text-sm font-semibold text-[#101820] transition hover:bg-[#F2EDE3]"
             >
               Explore Countries
