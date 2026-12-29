@@ -6,7 +6,8 @@ export const continents = [
     slug: "Africa",
     countryCount: 54,
     image:
-      "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5",
+      image:
+       "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "A continent of extraordinary diversity",
     introduction:
       "Africa is a continent of remarkable cultural, linguistic and geographical diversity. Its landscapes range from tropical rainforests and vast savannas to deserts, mountains and coastal regions.",
@@ -34,7 +35,7 @@ export const continents = [
     slug: "Asia",
     countryCount: 48,
     image:
-      "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc",
+      "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "Ancient civilizations, modern possibilities",
     introduction:
       "Asia is the world's largest continent by land area and population. It contains extraordinary geographical, linguistic, religious, cultural and economic diversity.",
@@ -62,7 +63,7 @@ export const continents = [
     slug: "Europe",
     countryCount: 44,
     image:
-      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad",
+      "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "Heritage, ideas and transformation",
     introduction:
       "Europe is known for its diverse nations, languages, historical institutions, scientific contributions, cultural heritage and interconnected economies.",
@@ -90,7 +91,7 @@ export const continents = [
     slug: "Americas",
     countryCount: 35,
     image:
-      "https://images.unsplash.com/photo-1519501025264-65ba15a82390",
+      "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "Connected landscapes and diverse societies",
     introduction:
       "The Americas extend across North, Central and South America and the Caribbean. The region contains diverse societies, ecosystems, languages, economies and cultural traditions.",
@@ -118,7 +119,7 @@ export const continents = [
     slug: "Oceania",
     countryCount: 14,
     image:
-      "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9",
+      "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&h=700&q=75",
     tagline: "Island cultures and remarkable ecosystems",
     introduction:
       "Oceania includes Australia, New Zealand, Papua New Guinea and the Pacific island nations. It is distinguished by its island geography, Indigenous cultures and marine ecosystems.",
