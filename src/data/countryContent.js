@@ -1033,7 +1033,7 @@ export const countryContent = {
         topics: [
           "Telecommunications and internet connectivity",
           "Software development and digital services",
-          "Digital financial services and e-commerce"
+          "Digital financial services and e-commerce",
           "Artificial intelligence and emerging technologies",
           "Technology startups, skills and innovation",
         ],
